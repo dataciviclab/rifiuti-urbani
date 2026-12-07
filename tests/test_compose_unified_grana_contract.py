@@ -31,6 +31,7 @@ class TestSintesiWeights:
                 provincia VARCHAR,
                 popolazione BIGINT,
                 kg_ru_per_abitante DOUBLE,
+                percentuale_rd DOUBLE,
                 totale_ru_tonnellate DOUBLE,
                 totale_rd_tonnellate DOUBLE,
                 ctot_euro_ab DOUBLE,
@@ -43,9 +44,9 @@ class TestSintesiWeights:
         con.execute(
             """
             INSERT INTO clean_input VALUES
-              (2024, 'R', 'P', 1000, 500.0, 500.0, 250.0, 300.0, 300000.0, 1000, 500.0),
-              (2024, 'R', 'P',  100, 500.0,  50.0,  10.0, 100.0,  10000.0,  100,  50.0),
-              (2024, 'R', 'P', 2000, 400.0, 1000.0,   0.0, NULL,     NULL, NULL, NULL)
+              (2024, 'R', 'P', 1000, 500.0, 55.0, 500.0, 250.0, 300.0, 300000.0, 1000, 500.0),
+              (2024, 'R', 'P',  100, 500.0, 15.0,  50.0,  10.0, 100.0,  10000.0,  100,  50.0),
+              (2024, 'R', 'P', 2000, 400.0, NULL, 1000.0,   0.0, NULL,     NULL, NULL, NULL)
             """
         )
         df = con.execute(MART_SINTESI_SQL.read_text()).fetchdf().iloc[0]
@@ -65,3 +66,10 @@ class TestSintesiWeights:
         assert result["ru_t"] == pytest.approx(1550.0)
         assert result["kg_ru_procapite"] == pytest.approx(500.0, abs=0.1)
         assert result["costo_medio_cent_kg"] == pytest.approx(56.36, abs=0.01)
+
+    def test_rd_has_two_explicit_definitions(self, result):
+        # rapporto degli aggregati, confrontabile con ISPRA
+        assert result["rd_pct"] == pytest.approx(100 * 260 / 1550, abs=0.01)
+        # media storica pesata sui rapporti comunali (denominatore: tutta la
+        # popolazione, inclusi i comuni senza dato)
+        assert result["rd_media_ponderata"] == pytest.approx((55 * 1000 + 15 * 100) / 3100, abs=0.01)

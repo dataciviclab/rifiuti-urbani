@@ -8,12 +8,16 @@
 -- applicare la media a chi non dichiara gonfia il totale (2024: +9,9%
 -- nazionale, +25,6% in Sicilia).
 --
--- Le due medie NON sono la stessa cosa e ora sono entrambe esplicite:
+-- Le due medie dei costi NON sono la stessa cosa e sono entrambe esplicite:
 --   costo_medio_euro_ab        = totale / popolazione dichiarante (pesata)
 --   costo_medio_comune_euro_ab = media semplice tra comuni (non pesata)
 -- La prima risponde "quanto costa a un abitante", la seconda "quanto costa
 -- il comune tipo". Usare la seconda al posto della prima cambia il numero
 -- anche del 30% in una provincia (2024: La Spezia 393,72 vs 294,29).
+--
+-- Anche per la RD% convivono due definizioni, dichiarate nel SELECT:
+--   rd_pct             = rapporto degli aggregati (confrontabile con ISPRA)
+--   rd_media_ponderata = media pesata dei rapporti comunali (storica)
 
 SELECT
     anno,
@@ -30,9 +34,18 @@ SELECT
     round(sum(costo_totale_eur), 2) AS costo_totale_eur,
     round(sum(costo_totale_eur) / 1e6, 3) AS costo_totale_mln,
 
-    -- Rapporti ricalcolati dai totali, mai media di medie.
+    -- Due definizioni di RD%, entrambe esplicite:
+    --   rd_pct             = rapporto degli aggregati: è il dato
+    --                        confrontabile con ISPRA (2024: 67,69%)
+    --   rd_media_ponderata = media pesata dei rapporti comunali: definizione
+    --                        storica della colonna, invariata. Descrive il
+    --                        comune tipo pesato sulla popolazione, non il
+    --                        totale provinciale.
     round(
         100.0 * sum(totale_rd_tonnellate) / nullif(sum(totale_ru_tonnellate), 0), 2
+    ) AS rd_pct,
+    round(
+        sum(percentuale_rd * popolazione) / nullif(sum(popolazione), 0), 2
     ) AS rd_media_ponderata,
     round(
         sum(totale_ru_tonnellate) * 1000.0 / nullif(sum(popolazione), 0), 1

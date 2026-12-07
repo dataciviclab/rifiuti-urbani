@@ -89,6 +89,8 @@ mart:
           - "costo_totale_eur"
           - "costo_medio_euro_ab"
           - "costo_medio_comune_euro_ab"
+          - "rd_pct"
+          - "rd_media_ponderata"
       mart_costi_fase:
         primary_key: [anno, codice_comune_istat]
         min_rows: 4000
