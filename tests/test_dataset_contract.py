@@ -66,6 +66,11 @@ class TestDatasetYmlContract:
         name, path, data = dataset_entry
         assert "raw" in data, f"{name}: manca sezione raw"
         raw = data["raw"]
+        if raw.get("enabled") is False:
+            # Compose senza raw: gli input sono i support, non una fonte.
+            assert name.startswith("compose/"), f"{name}: raw disabilitato fuori da compose/"
+            assert "sources" not in raw, f"{name}: raw disabilitato ma con sources"
+            return
         assert "sources" in raw, f"{name}: raw manca 'sources'"
         assert len(raw["sources"]) > 0, f"{name}: raw.sources vuoto"
         for src in raw["sources"]:

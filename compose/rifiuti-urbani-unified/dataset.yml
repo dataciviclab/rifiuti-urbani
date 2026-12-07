@@ -10,16 +10,13 @@ dataset:
   years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "ru_base"
-      type: local_file
-      args:
-        path: "../../out/data/mart/ispra_ru_base/{year}/mart_comuni.parquet"
-        filename: "ru_base.parquet"
-      primary: true
+  enabled: false
 
 support:
+  - type: dataset
+    name: ispra_ru_base
+    config: "../../datasets/ispra-ru-base/dataset.yml"
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
   - type: dataset
     name: costi_procapite
     config: ../../datasets/ispra-ru-costi-procapite/dataset.yml
@@ -31,9 +28,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - "anno"
     - "codice_comune_istat"
@@ -49,7 +43,12 @@ clean:
     - "cts_euro_ab"
     - "ctr_euro_ab"
     - "ctot_cent_kg"
+    - "tipo_dato"
+    - "costo_totale_eur"
+    - "pop_costi"
+    - "ru_t_costi"
   validate:
+    primary_key: [anno, codice_comune_istat]
     not_null:
       - "anno"
       - "codice_comune_istat"
@@ -70,9 +69,28 @@ mart:
   validate:
     table_rules:
       mart_comuni:
+        primary_key: [anno, codice_comune_istat]
         min_rows: 5000
+        not_null:
+          - "tipo_dato"
+          - "popolazione"
+        required_columns:
+          - "tipo_dato"
+          - "popolazione"
+          - "totale_ru_tonnellate"
+          - "costo_totale_eur"
+          - "pop_costi"
       mart_sintesi:
+        primary_key: [anno, regione, provincia]
         min_rows: 50
+        required_columns:
+          - "n_dichiaranti_costi"
+          - "pop_costi"
+          - "costo_totale_eur"
+          - "costo_medio_euro_ab"
+          - "costo_medio_comune_euro_ab"
+          - "rd_pct"
+          - "rd_media_ponderata"
       mart_costi_fase:
         primary_key: [anno, codice_comune_istat]
         min_rows: 4000

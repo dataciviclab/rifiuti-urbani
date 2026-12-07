@@ -2,9 +2,11 @@
 
 Due regressioni reali viste costruendolo:
 
-1. I support vanno letti dal **clean** (glob multi-anno) e joinati su `anno`.
-   `{support.X.mart.TABLE}` risolve al primo anno del support, non all'anno
-   del candidate: il compose mostrava i dati 2018 anche per il 2024.
+1. Il base comunale va letto dal file dell'**anno del run**, non sempre dal
+   primo anno del support. `{support.X.mart.TABLE}` risolveva al primo anno
+   (il compose mostrava i dati 2018 anche nel 2024); toolkit#594 lo rende
+   per-anno, e il compose non ha più un raw locale da orchestrare.
+   Gli altri support restano letti dal clean multi-anno e joinati su `anno`.
 2. Le fonti regionali alternano "PIEMONTE", "Piemonte" e
    "Friuli-Venezia Giulia": il join deve usare una chiave regione
    normalizzata, altrimenti import/export restano NULL.
@@ -25,16 +27,22 @@ CLEAN_SQL = COMPOSE / "sql" / "clean.sql"
 
 @pytest.mark.contract
 class TestComposeRegioniContract:
-    def test_clean_reads_support_clean_not_mart(self):
+    def test_clean_reads_unified_mart_per_year(self):
+        """Il base è il mart comunale dell'anno del run, non un raw locale."""
         sql = CLEAN_SQL.read_text()
-        assert "{support." in sql, "il compose non usa i placeholder support"
-        assert ".clean}'" in sql, (
-            "il compose deve leggere il clean multi-anno dei support: "
-            "il placeholder .mart.TABLE è single-year (primo anno)"
+        assert "raw_input" not in sql, (
+            "il compose non ha raw: il base va letto dal support per-anno"
         )
-        assert ".mart." not in sql, (
-            "il compose usa {support.*.mart.*}, che risolve al primo anno "
-            "del support invece dell'anno del candidate"
+        assert "{support.urbani_unified.mart.mart_comuni}" in sql, (
+            "il compose deve leggere il mart comunale del support "
+            "`urbani_unified` con il placeholder per-anno"
+        )
+
+    def test_clean_reads_other_supports_from_clean(self):
+        sql = CLEAN_SQL.read_text()
+        assert ".clean}'" in sql, (
+            "i support regionali vanno letti dal clean multi-anno: un mart "
+            "per-anno sarebbe un file solo e perderebbe gli altri anni"
         )
 
     def test_clean_joins_every_support_on_anno(self):

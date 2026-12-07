@@ -1,7 +1,9 @@
 -- clean.sql — Compose RU: unifica ispra-ru-base + costi su comune
 --
--- Legge da raw_input (ispra-ru-base clean) e JOIN con support dataset.
--- Output: 1 riga per comune × anno con RD% + costi + benchmark.
+-- Legge il mart comunale di `ispra_ru_base` (support dataset, anno del run)
+-- e JOIN con i costi. Output: 1 riga per comune × anno con RD% + costi.
+-- Il raw locale non serve più: `{support.X.mart.TABLE}` è il file dell'anno
+-- del run (toolkit#594), quindi il compose non ha un raw proprio.
 
 WITH base AS (
     SELECT
@@ -20,8 +22,32 @@ WITH base AS (
         media_nazionale_rd,
         media_regionale_rd,
         percentile_nazionale,
-        fascia_rd
-    FROM raw_input
+        fascia_rd,
+        -- Attributi che distinguono le unità: senza `tipo_dato` un comune che
+        -- dichiara e un'aggregazione ISPRA sono indistinguibili (in Valle
+        -- d'Aosta 2024 sono 1 comune + 4 aggregazioni).
+        tipo_dato,
+        unita,
+        -- Frazioni: sono 1:1 con la riga del base. Portarle non moltiplica
+        -- nulla e rende il compose utilizzabile per la composizione della RD,
+        -- che altrimenti obbliga a tornare su ispra_ru_base e ri-joinare i costi.
+        frazione_umida_t,
+        verde_t,
+        carta_t,
+        vetro_t,
+        legno_t,
+        metallo_t,
+        plastica_t,
+        raee_t,
+        tessili_t,
+        selettiva_t,
+        cd_t,
+        pulizia_stradale_t,
+        ingombranti_t,
+        altro_t,
+        ingombranti_smalt_t,
+        indifferenziato_t
+    FROM read_parquet('{support.ispra_ru_base.mart.mart_comuni}')
 ),
 
 costi_pc AS (
@@ -53,22 +79,10 @@ costi_kg AS (
 )
 
 SELECT
-    b.anno,
-    b.codice_comune_istat,
-    b.regione,
-    b.provincia,
-    b.comune,
-    b.popolazione,
-    b.totale_ru_tonnellate,
-    b.totale_rd_tonnellate,
-    b.percentuale_rd,
-    b.kg_ru_per_abitante,
-    b.kg_rd_per_abitante,
-    b.classe_demografica,
-    b.media_nazionale_rd,
-    b.media_regionale_rd,
-    b.percentile_nazionale,
-    b.fascia_rd,
+    -- Base: si porta l'intera riga comunale (1:1), non solo una proiezione.
+    -- Il compose aggiunge i costi; non deve togliere attributi che la fonte
+    -- espone già sulla stessa riga.
+    b.*,
     -- Costi pro capite
     -- CTS (trattamento e smaltimento) e CTR (trattamento e recupero) sono
     -- l'unica coppia che separa il costo dello smaltimento da quello del
@@ -87,7 +101,19 @@ SELECT
     k.crd_cent_kg,
     k.csl_cent_kg,
     k.cc_cent_kg,
-    k.ck_cent_kg
+    k.ck_cent_kg,
+    -- Misura additiva del costo. `ctot_euro_ab` è un rapporto: sommarlo, o
+    -- moltiplicarlo per la popolazione intera, dà un numero che non esiste
+    -- (2024: 195,73 €/ab invece di 214,94). Qui il numeratore e il suo
+    -- denominatore viaggiano insieme alla riga, così l'aggregazione corretta
+    -- è `sum(costo_totale_eur) / sum(pop_costi)`.
+    ROUND(b.popolazione * c.ctot_euro_ab, 2) AS costo_totale_eur,
+    CASE
+        WHEN c.ctot_euro_ab IS NOT NULL THEN b.popolazione
+    END AS pop_costi,
+    CASE
+        WHEN c.ctot_euro_ab IS NOT NULL THEN b.totale_ru_tonnellate
+    END AS ru_t_costi
 FROM base b
 LEFT JOIN costi_pc c ON b.anno = c.anno AND b.codice_comune_istat = c.codice_comune_istat
 LEFT JOIN costi_kg k ON b.anno = k.anno AND b.codice_comune_istat = k.codice_comune_istat
