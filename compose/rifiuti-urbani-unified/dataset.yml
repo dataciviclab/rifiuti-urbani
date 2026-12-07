@@ -49,7 +49,12 @@ clean:
     - "cts_euro_ab"
     - "ctr_euro_ab"
     - "ctot_cent_kg"
+    - "tipo_dato"
+    - "costo_totale_eur"
+    - "pop_costi"
+    - "ru_t_costi"
   validate:
+    primary_key: [anno, codice_comune_istat]
     not_null:
       - "anno"
       - "codice_comune_istat"
@@ -70,9 +75,26 @@ mart:
   validate:
     table_rules:
       mart_comuni:
+        primary_key: [anno, codice_comune_istat]
         min_rows: 5000
+        not_null:
+          - "tipo_dato"
+          - "popolazione"
+        required_columns:
+          - "tipo_dato"
+          - "popolazione"
+          - "totale_ru_tonnellate"
+          - "costo_totale_eur"
+          - "pop_costi"
       mart_sintesi:
+        primary_key: [anno, regione, provincia]
         min_rows: 50
+        required_columns:
+          - "n_dichiaranti_costi"
+          - "pop_costi"
+          - "costo_totale_eur"
+          - "costo_medio_euro_ab"
+          - "costo_medio_comune_euro_ab"
       mart_costi_fase:
         primary_key: [anno, codice_comune_istat]
         min_rows: 4000
