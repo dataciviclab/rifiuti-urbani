@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "rifiuti-urbani",
   "source_repo": "dataciviclab/rifiuti-urbani",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-07",
   "gcs": {
     "clean": "year",
     "prefix": "rifiuti-urbani/"
@@ -73,8 +73,8 @@
         "ispra_rs_export__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:48.600628+00:00",
-        "year": 2021,
+        "at": "2026-12-07T17:05:20.852239+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -145,8 +145,8 @@
         "ispra_rs_gestione__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:50.244286+00:00",
-        "year": 2023,
+        "at": "2026-12-07T17:05:23.000681+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -222,8 +222,8 @@
         "ispra_rs_gestione_regionale__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:52.030346+00:00",
-        "year": 2019,
+        "at": "2026-12-07T17:05:26.190950+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -299,7 +299,7 @@
         "ispra_rs_impianti__mart_impianti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:54.148493+00:00",
+        "at": "2026-12-07T17:05:28.331406+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -377,8 +377,8 @@
         "ispra_rs_impianti_regionali__mart_impianti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:55.063577+00:00",
-        "year": 2020,
+        "at": "2026-12-07T17:05:30.155726+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -447,8 +447,8 @@
         "ispra_rs_import__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:56.506228+00:00",
-        "year": 2021,
+        "at": "2026-12-07T17:05:32.281177+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -533,8 +533,8 @@
         "ispra_rs_produzione__mart_produzione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:59.106758+00:00",
-        "year": 2024,
+        "at": "2026-12-07T17:05:35.008506+00:00",
+        "year": 2021,
         "status": "SUCCESS"
       }
     },
@@ -620,7 +620,7 @@
         "ispra_rs_produzione_regionale__mart_produzione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:01.004042+00:00",
+        "at": "2026-12-07T17:05:38.424375+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -808,7 +808,7 @@
         "ispra_ru_base__mart_trend"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:38.869027+00:00",
+        "at": "2026-12-07T17:05:06.527626+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -907,8 +907,8 @@
         "ispra_ru_costi_kg__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:44.269316+00:00",
-        "year": 2022,
+        "at": "2026-12-07T17:05:14.364879+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -1016,7 +1016,7 @@
         "ispra_ru_costi_procapite__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-02T01:31:47.405445+00:00",
+        "at": "2026-12-07T17:05:18.756739+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1086,7 +1086,7 @@
         "ispra_ru_export__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:02.442135+00:00",
+        "at": "2026-12-07T17:05:40.670664+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1148,8 +1148,8 @@
         "ispra_ru_flussi__mart_flussi"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:03.515079+00:00",
-        "year": 2022,
+        "at": "2026-12-07T17:05:42.448410+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -1239,8 +1239,8 @@
         "ispra_ru_gestione__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:05.001393+00:00",
-        "year": 2021,
+        "at": "2026-12-07T17:05:44.941836+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -1344,8 +1344,8 @@
         "ispra_ru_gestione_impianti__mart_impianti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:07.033520+00:00",
-        "year": 2022,
+        "at": "2026-12-07T17:05:48.190265+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -1436,8 +1436,8 @@
         "ispra_ru_gestione_regionale__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:09.009351+00:00",
-        "year": 2023,
+        "at": "2026-12-07T17:05:50.384635+00:00",
+        "year": 2021,
         "status": "SUCCESS"
       }
     },
@@ -1506,8 +1506,8 @@
         "ispra_ru_import__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:10.282526+00:00",
-        "year": 2022,
+        "at": "2026-12-07T17:05:52.922022+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -1801,7 +1801,7 @@
         "rifiuti_regioni__mart_regioni"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:14.079546+00:00",
+        "at": "2026-12-07T17:05:59.313280+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -1919,6 +1919,96 @@
           "role": "dimension"
         },
         {
+          "name": "tipo_dato",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "unita",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "frazione_umida_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "verde_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "carta_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "vetro_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "legno_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "metallo_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "plastica_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "raee_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tessili_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "selettiva_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "cd_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pulizia_stradale_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "ingombranti_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "altro_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "ingombranti_smalt_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "indifferenziato_t",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
           "name": "ctot_euro_ab",
           "type": "DOUBLE",
           "role": "metric"
@@ -1987,6 +2077,21 @@
           "name": "ck_cent_kg",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "costo_totale_eur",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pop_costi",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "ru_t_costi",
+          "type": "DOUBLE",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1995,7 +2100,7 @@
         "rifiuti_urbani_unified__mart_costi_fase"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:12.272755+00:00",
+        "at": "2026-12-07T17:05:56.166527+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2228,7 +2333,11 @@
       "slug": "rifiuti_urbani_unified__mart_comuni",
       "dataset": "rifiuti_urbani_unified",
       "table": "mart_comuni",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "codice_comune_istat"
+      ]
     },
     {
       "slug": "rifiuti_urbani_unified__mart_costi_fase",
@@ -2244,7 +2353,12 @@
       "slug": "rifiuti_urbani_unified__mart_sintesi",
       "dataset": "rifiuti_urbani_unified",
       "table": "mart_sintesi",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia"
+      ]
     }
   ],
   "checks": [],
