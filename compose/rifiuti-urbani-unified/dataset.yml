@@ -10,16 +10,13 @@ dataset:
   years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "ru_base"
-      type: local_file
-      args:
-        path: "../../out/data/mart/ispra_ru_base/{year}/mart_comuni.parquet"
-        filename: "ru_base.parquet"
-      primary: true
+  enabled: false
 
 support:
+  - type: dataset
+    name: ispra_ru_base
+    config: "../../datasets/ispra-ru-base/dataset.yml"
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
   - type: dataset
     name: costi_procapite
     config: ../../datasets/ispra-ru-costi-procapite/dataset.yml
@@ -31,9 +28,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - "anno"
     - "codice_comune_istat"

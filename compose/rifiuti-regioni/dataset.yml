@@ -13,14 +13,7 @@ dataset:
     end_year: 2024
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "unified"
-      type: local_file
-      args:
-        path: "../../out/data/mart/rifiuti_urbani_unified/{year}/mart_comuni.parquet"
-        filename: "unified.parquet"
-      primary: true
+  enabled: false
 
 support:
   - type: dataset
@@ -54,9 +47,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - "anno"
     - "regione"

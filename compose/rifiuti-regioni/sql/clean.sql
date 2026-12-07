@@ -3,7 +3,7 @@
 -- Grain: una riga per regione × anno.
 --
 -- Fonti (clean dei dataset di supporto, glob su tutti gli anni):
---   raw_input = rifiuti_urbani_unified/mart_comuni (grain comunale)
+--   {support.urbani_unified.mart.mart_comuni} (grain comunale, anno del run)
 --   {support.ru_gestione_regionale.clean}
 --   {support.ru_import.clean} / {support.ru_export.clean}
 --   {support.ru_flussi.clean}
@@ -78,7 +78,7 @@ WITH base AS (
         -- regione.
         SUM(CASE WHEN ctot_euro_ab IS NOT NULL
                  THEN totale_ru_tonnellate ELSE 0 END) AS ru_t_costi
-    FROM raw_input
+    FROM read_parquet('{support.urbani_unified.mart.mart_comuni}')
     WHERE popolazione > 0
     GROUP BY anno, regione
 ),

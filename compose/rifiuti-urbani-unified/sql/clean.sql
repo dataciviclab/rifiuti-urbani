@@ -1,7 +1,9 @@
 -- clean.sql — Compose RU: unifica ispra-ru-base + costi su comune
 --
--- Legge da raw_input (ispra-ru-base clean) e JOIN con support dataset.
--- Output: 1 riga per comune × anno con RD% + costi + benchmark.
+-- Legge il mart comunale di `ispra_ru_base` (support dataset, anno del run)
+-- e JOIN con i costi. Output: 1 riga per comune × anno con RD% + costi.
+-- Il raw locale non serve più: `{support.X.mart.TABLE}` è il file dell'anno
+-- del run (toolkit#594), quindi il compose non ha un raw proprio.
 
 WITH base AS (
     SELECT
@@ -45,7 +47,7 @@ WITH base AS (
         altro_t,
         ingombranti_smalt_t,
         indifferenziato_t
-    FROM raw_input
+    FROM read_parquet('{support.ispra_ru_base.mart.mart_comuni}')
 ),
 
 costi_pc AS (
