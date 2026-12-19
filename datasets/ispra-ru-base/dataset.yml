@@ -10,6 +10,7 @@ dataset:
     end_year: 2024
   tags: [ambiente, rifiuti]
   category: ambiente
+  description: "Rifiuti urbani e raccolta differenziata a livello comunale (ISPRA Catasto Rifiuti, 2010-2024): quantità per frazione, totale RU/RD, popolazione e % RD, con comuni e aggregazioni."
 
 raw:
   sources:
@@ -72,12 +73,34 @@ clean:
       Percentuale RD (%): VARCHAR
       _dummy: VARCHAR
   required_columns:
-    - "anno"
-    - "codice_comune_istat"
-    - "tipo_dato"
-    - "popolazione"
-    - "totale_ru_tonnellate"
-    - "percentuale_rd"
+    - anno
+    - codice_comune_istat
+    - regione
+    - provincia
+    - comune
+    - popolazione
+    - dato_riferito_a
+    - tipo_dato
+    - aggregazione
+    - frazione_umida_t
+    - verde_t
+    - carta_t
+    - vetro_t
+    - legno_t
+    - metallo_t
+    - plastica_t
+    - raee_t
+    - tessili_t
+    - selettiva_t
+    - cd_t
+    - pulizia_stradale_t
+    - ingombranti_t
+    - altro_t
+    - ingombranti_smalt_t
+    - indifferenziato_t
+    - totale_rd_tonnellate
+    - totale_ru_tonnellate
+    - percentuale_rd
   validate:
     min_rows: 6500
     primary_key: [anno, codice_comune_istat]
@@ -100,19 +123,33 @@ mart:
     # Trend e CAGR per provincia e regione (rimpiazza mart_trend_regionale)
     - name: "mart_trend"
       sql: "sql/mart_trend.sql"
+      years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+      source_layer: clean
   required_tables:
     - "mart_comuni"
     - "mart_sintesi"
   validate:
     table_rules:
       mart_comuni:
+        required_columns: [anno, codice_comune_istat, regione, provincia, comune, tipo_dato, unita, popolazione, totale_ru_tonnellate, totale_rd_tonnellate, percentuale_rd, frazione_umida_t, verde_t, carta_t, vetro_t, legno_t, metallo_t, plastica_t, raee_t, tessili_t, selettiva_t, cd_t, pulizia_stradale_t, ingombranti_t, altro_t, ingombranti_smalt_t, indifferenziato_t, kg_ru_per_abitante, kg_rd_per_abitante, classe_demografica, media_nazionale_rd, media_regionale_rd, media_classe_rd, std_nazionale_rd, percentile_nazionale, distanza_media_nazionale_pct, distanza_media_regionale_pct, media_nazionale_kg_ru, media_regionale_kg_ru, percentile_kg_ru, rank_classe_rd, fascia_rd]
         primary_key: [anno, codice_comune_istat]
+        not_null:
+          - anno
+          - codice_comune_istat
         min_rows: 6500
       mart_sintesi:
+        required_columns: [anno, regione, provincia, n_unita, n_comuni, popolazione_totale, rd_media_ponderata, rd_media_semplice, rd_devstd, rd_minimo, rd_massimo, kg_ru_procapite, kg_rd_procapite, rd_pct_su_peso]
         primary_key: [anno, provincia]
+        not_null:
+          - anno
+          - provincia
         min_rows: 10
       mart_trend:
+        required_columns: [livello, entita, primo_anno, ultimo_anno, anni_coperti, rd_iniziale, rd_finale, delta_rd_punti, cagr_rd_pct, pendenza_annua_rd, segnale_trend_rd]
         primary_key: [livello, entita]
+        not_null:
+          - livello
+          - entita
         min_rows: 5
 
 validation:

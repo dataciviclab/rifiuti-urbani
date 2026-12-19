@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "rifiuti-urbani",
   "source_repo": "dataciviclab/rifiuti-urbani",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-19",
   "gcs": {
     "clean": "year",
     "prefix": "rifiuti-urbani/"
@@ -11,6 +11,7 @@
     {
       "slug": "ispra_rs_export",
       "name": "Ispra Rs Export",
+      "description": "Rifiuti speciali esportati dall'Italia verso l'estero per regione di origine e paese di destinazione (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -385,6 +386,7 @@
     {
       "slug": "ispra_rs_import",
       "name": "Ispra Rs Import",
+      "description": "Rifiuti speciali importati dall'estero verso l'Italia per regione di destinazione e paese di origine (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -628,6 +630,7 @@
     {
       "slug": "ispra_ru_base",
       "name": "Ispra Ru Base",
+      "description": "Rifiuti urbani e raccolta differenziata a livello comunale (ISPRA Catasto Rifiuti, 2010-2024): quantità per frazione, totale RU/RD, popolazione e % RD, con comuni e aggregazioni.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -816,6 +819,7 @@
     {
       "slug": "ispra_ru_costi_kg",
       "name": "Ispra Ru Costi Kg",
+      "description": "Costi del servizio di gestione dei rifiuti urbani in centesimi di euro per kg (ISPRA/ARERA, 2018-2024): voci CRT, CRD, CSL, CC, CK e costo totale per comune.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -915,6 +919,7 @@
     {
       "slug": "ispra_ru_costi_procapite",
       "name": "Ispra Ru Costi Procapite",
+      "description": "Costi del servizio di gestione dei rifiuti urbani in euro per abitante (ISPRA/ARERA, 2018-2024): voci CRT, CTS, CRD, CTR, CSL, CC, CK e costo totale pro capite per comune.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -1024,6 +1029,7 @@
     {
       "slug": "ispra_ru_export",
       "name": "Ispra Ru Export",
+      "description": "Rifiuti urbani esportati dall'Italia verso l'estero per regione di origine e paese di destinazione (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -1094,6 +1100,7 @@
     {
       "slug": "ispra_ru_flussi",
       "name": "Ispra Ru Flussi",
+      "description": "Flussi di rifiuti urbani movimentati fuori regione per tipo di flusso e regione (ISPRA, 2018-2024): frazione organica, incenerimento e discarica.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -1444,6 +1451,7 @@
     {
       "slug": "ispra_ru_import",
       "name": "Ispra Ru Import",
+      "description": "Rifiuti urbani importati dall'estero verso l'Italia per regione di destinazione e paese di origine (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
       "source_id": "ispra_linked_data",
       "tags": [
         "ambiente",
@@ -2225,7 +2233,7 @@
       "slug": "ispra_ru_base__mart_trend",
       "dataset": "ispra_ru_base",
       "table": "mart_trend",
-      "layout": "glob",
+      "layout": "flat",
       "primary_key": [
         "livello",
         "entita"

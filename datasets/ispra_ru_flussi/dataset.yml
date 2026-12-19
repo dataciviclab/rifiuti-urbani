@@ -6,6 +6,7 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, ru, flussi]
   category: ambiente
+  description: "Flussi di rifiuti urbani movimentati fuori regione per tipo di flusso e regione (ISPRA, 2018-2024): frazione organica, incenerimento e discarica."
   years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
   time_coverage:
     start_year: 2018
@@ -26,11 +27,11 @@ raw:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "regione"
-    - "tipo_flusso"
-    - "is_aggregato"
-    - "quantita_t"
+    - anno
+    - regione
+    - tipo_flusso
+    - is_aggregato
+    - quantita_t
   read:
     all_varchar: true
     header: true
@@ -54,11 +55,13 @@ mart:
   validate:
     table_rules:
       mart_flussi:
+        required_columns: [anno, tipo_flusso, regione, quantita_t, totale_nazionale, pct_nazionale]
         primary_key: [anno, tipo_flusso, regione]
-        # 19 regioni con quantità > 0 per l'organico e 16 per incenerimento e
-        # discarica: 35 righe nel 2018-2019 (due flussi), 51 dal 2020 (tre).
+        not_null:
+          - anno
+          - tipo_flusso
+          - regione
         min_rows: 30
-        required_columns: [quantita_t, tipo_flusso]
 
 validation:
   fail_on_error: true

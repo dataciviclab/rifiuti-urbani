@@ -29,24 +29,57 @@ support:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "codice_comune_istat"
-    - "regione"
-    - "provincia"
-    - "comune"
-    - "popolazione"
-    - "totale_ru_tonnellate"
-    - "totale_rd_tonnellate"
-    - "percentuale_rd"
-    - "kg_ru_per_abitante"
-    - "ctot_euro_ab"
-    - "cts_euro_ab"
-    - "ctr_euro_ab"
-    - "ctot_cent_kg"
-    - "tipo_dato"
-    - "costo_totale_eur"
-    - "pop_costi"
-    - "ru_t_costi"
+    - anno
+    - codice_comune_istat
+    - regione
+    - provincia
+    - comune
+    - popolazione
+    - totale_ru_tonnellate
+    - totale_rd_tonnellate
+    - percentuale_rd
+    - kg_ru_per_abitante
+    - kg_rd_per_abitante
+    - classe_demografica
+    - media_nazionale_rd
+    - media_regionale_rd
+    - percentile_nazionale
+    - fascia_rd
+    - tipo_dato
+    - unita
+    - frazione_umida_t
+    - verde_t
+    - carta_t
+    - vetro_t
+    - legno_t
+    - metallo_t
+    - plastica_t
+    - raee_t
+    - tessili_t
+    - selettiva_t
+    - cd_t
+    - pulizia_stradale_t
+    - ingombranti_t
+    - altro_t
+    - ingombranti_smalt_t
+    - indifferenziato_t
+    - ctot_euro_ab
+    - crt_euro_ab
+    - cts_euro_ab
+    - crd_euro_ab
+    - ctr_euro_ab
+    - csl_euro_ab
+    - cc_euro_ab
+    - ck_euro_ab
+    - ctot_cent_kg
+    - crt_cent_kg
+    - crd_cent_kg
+    - csl_cent_kg
+    - cc_cent_kg
+    - ck_cent_kg
+    - costo_totale_eur
+    - pop_costi
+    - ru_t_costi
   validate:
     primary_key: [anno, codice_comune_istat]
     not_null:
@@ -69,36 +102,29 @@ mart:
   validate:
     table_rules:
       mart_comuni:
+        required_columns: [anno, codice_comune_istat, regione, provincia, comune, tipo_dato, unita, popolazione, classe_demografica, fascia_rd, totale_ru_tonnellate, totale_rd_tonnellate, percentuale_rd, kg_ru_per_abitante, kg_rd_per_abitante, frazione_umida_t, verde_t, carta_t, vetro_t, legno_t, metallo_t, plastica_t, raee_t, tessili_t, selettiva_t, cd_t, pulizia_stradale_t, ingombranti_t, altro_t, ingombranti_smalt_t, indifferenziato_t, media_nazionale_rd, media_regionale_rd, percentile_nazionale, ctot_euro_ab, crt_euro_ab, cts_euro_ab, crd_euro_ab, ctr_euro_ab, csl_euro_ab, cc_euro_ab, ck_euro_ab, ctot_cent_kg, crt_cent_kg, crd_cent_kg, csl_cent_kg, cc_cent_kg, ck_cent_kg, costo_totale_eur, pop_costi, ru_t_costi]
         primary_key: [anno, codice_comune_istat]
-        min_rows: 5000
         not_null:
-          - "tipo_dato"
-          - "popolazione"
-        required_columns:
-          - "tipo_dato"
-          - "popolazione"
-          - "totale_ru_tonnellate"
-          - "costo_totale_eur"
-          - "pop_costi"
+          - tipo_dato
+          - popolazione
+          - anno
+          - codice_comune_istat
+        min_rows: 5000
       mart_sintesi:
+        required_columns: [anno, regione, provincia, n_comuni, n_dichiaranti_costi, popolazione_totale, pop_costi, ru_t, rd_t, costo_totale_eur, costo_totale_mln, rd_media_ponderata, kg_ru_procapite, kg_rd_procapite, costo_medio_euro_ab, costo_medio_cent_kg, costo_medio_comune_euro_ab, kg_ru_medio]
         primary_key: [anno, regione, provincia]
+        not_null:
+          - anno
+          - regione
+          - provincia
         min_rows: 50
-        required_columns:
-          - "n_dichiaranti_costi"
-          - "pop_costi"
-          - "costo_totale_eur"
-          - "costo_medio_euro_ab"
-          - "costo_medio_comune_euro_ab"
-          - "rd_pct"
-          - "rd_media_ponderata"
       mart_costi_fase:
+        required_columns: [anno, codice_comune_istat, regione, provincia, comune, popolazione, classe_demografica, percentuale_rd, kg_ru_per_abitante, totale_ru_tonnellate, totale_rd_tonnellate, crt_euro_ab, cts_euro_ab, crd_euro_ab, ctr_euro_ab, csl_euro_ab, cc_euro_ab, ck_euro_ab, ctot_euro_ab, quota_crt_pct, quota_cts_pct, quota_crd_pct, quota_ctr_pct, quota_csl_pct, quota_cc_pct, quota_ck_pct, quota_altri_pct, quota_costo_fisso_pct, quota_costo_variabile_pct, rapporto_recupero_smaltimento, costo_per_punto_rd_euro, costo_per_tonnellata_euro, cts_cent_kg, ctr_cent_kg]
         primary_key: [anno, codice_comune_istat]
+        not_null:
+          - anno
+          - codice_comune_istat
         min_rows: 4000
-        required_columns:
-          - "quota_cts_pct"
-          - "quota_ctr_pct"
-          - "rapporto_recupero_smaltimento"
-          - "costo_per_punto_rd_euro"
 
 validation:
   fail_on_error: true
