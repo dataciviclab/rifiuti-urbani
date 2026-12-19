@@ -74,7 +74,7 @@
         "ispra_rs_export__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:20.852239+00:00",
+        "at": "2026-12-19T12:10:23.061138+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -146,8 +146,8 @@
         "ispra_rs_gestione__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:23.000681+00:00",
-        "year": 2024,
+        "at": "2026-12-19T12:10:25.076916+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -223,8 +223,8 @@
         "ispra_rs_gestione_regionale__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:26.190950+00:00",
-        "year": 2024,
+        "at": "2026-12-19T12:10:28.107631+00:00",
+        "year": 2022,
         "status": "SUCCESS"
       }
     },
@@ -300,7 +300,7 @@
         "ispra_rs_impianti__mart_impianti"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:28.331406+00:00",
+        "at": "2026-12-19T12:10:30.755341+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -378,7 +378,7 @@
         "ispra_rs_impianti_regionali__mart_impianti"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:30.155726+00:00",
+        "at": "2026-12-19T12:10:32.590840+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -449,8 +449,8 @@
         "ispra_rs_import__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:32.281177+00:00",
-        "year": 2024,
+        "at": "2026-12-19T12:10:34.581071+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -535,8 +535,8 @@
         "ispra_rs_produzione__mart_produzione"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:35.008506+00:00",
-        "year": 2021,
+        "at": "2026-12-19T12:10:38.215369+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -622,8 +622,8 @@
         "ispra_rs_produzione_regionale__mart_produzione"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:38.424375+00:00",
-        "year": 2023,
+        "at": "2026-12-19T12:10:41.036026+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -811,7 +811,7 @@
         "ispra_ru_base__mart_trend"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:06.527626+00:00",
+        "at": "2026-12-19T12:10:09.090404+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -911,8 +911,8 @@
         "ispra_ru_costi_kg__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:14.364879+00:00",
-        "year": 2023,
+        "at": "2026-12-19T12:10:17.087467+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -1021,8 +1021,8 @@
         "ispra_ru_costi_procapite__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:18.756739+00:00",
-        "year": 2024,
+        "at": "2026-12-19T12:10:20.040155+00:00",
+        "year": 2022,
         "status": "SUCCESS"
       }
     },
@@ -1092,8 +1092,8 @@
         "ispra_ru_export__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:40.670664+00:00",
-        "year": 2024,
+        "at": "2026-12-19T12:10:43.002905+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -1155,8 +1155,8 @@
         "ispra_ru_flussi__mart_flussi"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:42.448410+00:00",
-        "year": 2023,
+        "at": "2026-12-19T12:10:45.258523+00:00",
+        "year": 2022,
         "status": "SUCCESS"
       }
     },
@@ -1246,8 +1246,8 @@
         "ispra_ru_gestione__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:44.941836+00:00",
-        "year": 2024,
+        "at": "2026-12-19T12:10:47.531774+00:00",
+        "year": 2021,
         "status": "SUCCESS"
       }
     },
@@ -1351,7 +1351,7 @@
         "ispra_ru_gestione_impianti__mart_impianti"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:48.190265+00:00",
+        "at": "2026-12-19T12:10:51.229543+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1443,8 +1443,8 @@
         "ispra_ru_gestione_regionale__mart_gestione"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:50.384635+00:00",
-        "year": 2021,
+        "at": "2026-12-19T12:10:53.108527+00:00",
+        "year": 2019,
         "status": "SUCCESS"
       }
     },
@@ -1514,7 +1514,7 @@
         "ispra_ru_import__mart_import"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:52.922022+00:00",
+        "at": "2026-12-19T12:10:55.993165+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1809,7 +1809,7 @@
         "rifiuti_regioni__mart_regioni"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:59.313280+00:00",
+        "at": "2026-12-19T12:11:02.236022+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -2108,7 +2108,7 @@
         "rifiuti_urbani_unified__mart_costi_fase"
       ],
       "last_run": {
-        "at": "2026-12-07T17:05:56.166527+00:00",
+        "at": "2026-12-19T12:10:59.131032+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
