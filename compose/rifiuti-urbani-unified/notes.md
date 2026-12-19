@@ -7,7 +7,7 @@
 ## Struttura
 
 - Clean: 54362 righe su 7 partizioni annuali, 51 colonne (`anno`, `codice_comune_istat`, `regione`, `provincia`, `comune`, `popolazione`, `totale_ru_tonnellate`, `totale_rd_tonnellate`, `percentuale_rd`, `kg_ru_per_abitante`, `kg_rd_per_abitante`, `classe_demografica`, `media_nazionale_rd`, `media_regionale_rd`, `percentile_nazionale`, `fascia_rd`, `tipo_dato`, `unita`, `frazione_umida_t`, `verde_t`, `carta_t`, `vetro_t`, `legno_t`, `metallo_t`, `plastica_t`, `raee_t`, `tessili_t`, `selettiva_t`, `cd_t`, `pulizia_stradale_t`, `ingombranti_t`, `altro_t`, `ingombranti_smalt_t`, `indifferenziato_t`, `ctot_euro_ab`, `crt_euro_ab`, `cts_euro_ab`, `crd_euro_ab`, `ctr_euro_ab`, `csl_euro_ab`, `cc_euro_ab`, `ck_euro_ab`, `ctot_cent_kg`, `crt_cent_kg`, `crd_cent_kg`, `csl_cent_kg`, `cc_cent_kg`, `ck_cent_kg`, `costo_totale_eur`, `pop_costi`, `ru_t_costi`).
-- Mart: `mart_comuni` (54362 righe, 51 colonne), `mart_sintesi` (749 righe, 18 colonne), `mart_costi_fase` (36509 righe, 34 colonne).
+- Mart: `mart_comuni` (54362 righe, 51 colonne), `mart_sintesi` (749 righe, 19 colonne), `mart_costi_fase` (36509 righe, 34 colonne).
 
 ## Grano e chiave
 
@@ -28,4 +28,4 @@
 - La chiave è `[anno, codice_comune_istat]`; `tipo_dato` distingue Comune e Aggregazione e `popolazione` include gli aderenti all'aggregazione.
 - I costi coprono 6.562 unità su 7.782 (2024): `pop_costi`, `ru_t_costi` e `costo_totale_eur` si riferiscono ai dichiaranti; non moltiplicare la media €/ab per la popolazione totale (errore +9,9% nazionale).
 - 85 codici costo non si agganciano a `ru_base` (aderenti ad aggregazioni): restano fuori dal compose.
-- `mart_comuni` (con benchmark e classe demografica), `mart_sintesi` (per provincia/regione) e `mart_costi_fase` (quote CRT/CTS/CTR e indicatori di costo) derivano tutti dallo stesso clean; `mart_sintesi` non ha `rd_pct` tra le colonne (la quota è `rd_media_ponderata`).
+- `mart_comuni` (con benchmark e classe demografica), `mart_sintesi` (per provincia/regione) e `mart_costi_fase` (quote CRT/CTS/CTR e indicatori di costo) derivano tutti dallo stesso clean; `mart_sintesi` espone `rd_pct` (rapporto degli aggregati, confrontabile con ISPRA) e `rd_media_ponderata` (media pesata per popolazione).
