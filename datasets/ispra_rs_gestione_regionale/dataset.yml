@@ -27,13 +27,13 @@ raw:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "area_geografica"
-    - "ripartizione"
-    - "tipo_operazione"
-    - "codice"
-    - "natura"
-    - "quantita_t"
+    - anno
+    - area_geografica
+    - ripartizione
+    - tipo_operazione
+    - codice
+    - natura
+    - quantita_t
   read:
     header: true
     delim: ";"
@@ -61,7 +61,13 @@ mart:
   validate:
     table_rules:
       mart_gestione:
+        required_columns: [anno, area_geografica, ripartizione, tipo_operazione, flussi_t, giacenza_t, totale_t, flussi_italia_t, giacenza_italia_t, pct_flussi_italia]
         primary_key: [anno, area_geografica, ripartizione, tipo_operazione]
+        not_null:
+          - anno
+          - area_geografica
+          - ripartizione
+          - tipo_operazione
         min_rows: 100
 
 validation:

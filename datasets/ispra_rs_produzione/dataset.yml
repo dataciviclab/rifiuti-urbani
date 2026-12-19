@@ -27,12 +27,15 @@ raw:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "dimensione"
-    - "etichetta"
-    - "area_geografica"
-    - "ripartizione"
-    - "totale_t"
+    - anno
+    - dimensione
+    - etichetta
+    - area_geografica
+    - ripartizione
+    - np_t
+    - p_t
+    - cer_nd_t
+    - totale_t
   read:
     header: true
     delim: ";"
@@ -62,7 +65,14 @@ mart:
   validate:
     table_rules:
       mart_produzione:
+        required_columns: [anno, dimensione, etichetta, area_geografica, ripartizione, np_t, p_t, cer_nd_t, totale_t, np_italia_t, p_italia_t, totale_italia_t, pct_italia]
         primary_key: [anno, dimensione, etichetta, area_geografica, ripartizione]
+        not_null:
+          - anno
+          - dimensione
+          - etichetta
+          - area_geografica
+          - ripartizione
         min_rows: 200
 
 validation:

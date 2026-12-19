@@ -6,6 +6,7 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, ru, costi, procapite]
   category: ambiente
+  description: "Costi del servizio di gestione dei rifiuti urbani in euro per abitante (ISPRA/ARERA, 2018-2024): voci CRT, CTS, CRD, CTR, CSL, CC, CK e costo totale pro capite per comune."
   years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
   time_coverage:
     start_year: 2018
@@ -23,12 +24,20 @@ raw:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "codice_comune_istat"
-    - "comune_o_aggregazione"
-    - "provincia"
-    - "popolazione"
-    - "ctot_euro_ab"
+    - anno
+    - codice_comune_istat
+    - comune_o_aggregazione
+    - provincia
+    - numero_comuni
+    - popolazione
+    - crt_euro_ab
+    - cts_euro_ab
+    - crd_euro_ab
+    - ctr_euro_ab
+    - csl_euro_ab
+    - cc_euro_ab
+    - ck_euro_ab
+    - ctot_euro_ab
   read:
     all_varchar: true
     source: auto
@@ -53,9 +62,12 @@ mart:
   validate:
     table_rules:
       mart_comuni:
+        required_columns: [anno, codice_comune_istat, comune, provincia, popolazione, crt_euro_ab, cts_euro_ab, crd_euro_ab, ctr_euro_ab, csl_euro_ab, cc_euro_ab, ck_euro_ab, ctot_euro_ab, media_nazionale_ctot, media_provinciale_ctot, percentile_nazionale, distanza_media_nazionale_pct, distanza_media_provinciale_pct, fascia_costi, rank_provincia]
         primary_key: [anno, codice_comune_istat]
+        not_null:
+          - anno
+          - codice_comune_istat
         min_rows: 4000
-        required_columns: [ctot_euro_ab, percentile_nazionale, fascia_costi, media_nazionale_ctot]
 
 validation:
   fail_on_error: true

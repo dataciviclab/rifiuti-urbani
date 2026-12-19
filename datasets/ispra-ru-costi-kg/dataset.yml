@@ -6,6 +6,7 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, ru, costi, kg]
   category: ambiente
+  description: "Costi del servizio di gestione dei rifiuti urbani in centesimi di euro per kg (ISPRA/ARERA, 2018-2024): voci CRT, CRD, CSL, CC, CK e costo totale per comune."
   years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
   time_coverage:
     start_year: 2018
@@ -23,12 +24,18 @@ raw:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "codice_comune_istat"
-    - "comune_o_aggregazione"
-    - "provincia"
-    - "popolazione"
-    - "ctot_cent_kg"
+    - anno
+    - codice_comune_istat
+    - comune_o_aggregazione
+    - provincia
+    - numero_comuni
+    - popolazione
+    - crt_cent_kg
+    - crd_cent_kg
+    - csl_cent_kg
+    - cc_cent_kg
+    - ck_cent_kg
+    - ctot_cent_kg
   read:
     all_varchar: true
     source: auto
@@ -53,9 +60,12 @@ mart:
   validate:
     table_rules:
       mart_comuni:
+        required_columns: [anno, codice_comune_istat, comune, provincia, popolazione, crt_cent_kg, crd_cent_kg, csl_cent_kg, cc_cent_kg, ck_cent_kg, ctot_cent_kg, media_nazionale_ctot, media_provinciale_ctot, percentile_nazionale, distanza_media_nazionale_pct, distanza_media_provinciale_pct, fascia_costi, rank_provincia]
         primary_key: [anno, codice_comune_istat]
+        not_null:
+          - anno
+          - codice_comune_istat
         min_rows: 4000
-        required_columns: [ctot_cent_kg, percentile_nazionale, fascia_costi, media_nazionale_ctot]
 
 validation:
   fail_on_error: true

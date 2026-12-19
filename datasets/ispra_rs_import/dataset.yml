@@ -6,6 +6,7 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, rs_import]
   category: ambiente
+  description: "Rifiuti speciali importati dall'estero verso l'Italia per regione di destinazione e paese di origine (ISPRA, 2018-2024), con totale nazionale e quota percentuale."
   years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
   time_coverage:
     start_year: 2018
@@ -25,7 +26,14 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, dimensione, territorio, is_aggregato, rifiuti_non_pericolosi_t, rifiuti_pericolosi_t, totale_t]
+  required_columns:
+    - anno
+    - dimensione
+    - territorio
+    - is_aggregato
+    - rifiuti_non_pericolosi_t
+    - rifiuti_pericolosi_t
+    - totale_t
   read:
     all_varchar: true
     header: true
@@ -47,7 +55,12 @@ mart:
   validate:
     table_rules:
       mart_import:
+        required_columns: [anno, dimensione, territorio, rifiuti_non_pericolosi_t, rifiuti_pericolosi_t, totale_t, totale_nazionale, pct_nazionale]
         primary_key: [anno, dimensione, territorio]
+        not_null:
+          - anno
+          - dimensione
+          - territorio
         min_rows: 80
 
 validation:

@@ -27,12 +27,14 @@ raw:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "tipo_impianto"
-    - "categoria"
-    - "area_geografica"
-    - "numero_impianti"
-    - "totale_t"
+    - anno
+    - tipo_impianto
+    - categoria
+    - area_geografica
+    - numero_impianti
+    - rs_non_pericolosi_t
+    - rs_pericolosi_t
+    - totale_t
   read:
     header: true
     delim: ";"
@@ -60,7 +62,12 @@ mart:
   validate:
     table_rules:
       mart_impianti:
+        required_columns: [anno, tipo_impianto, categoria, area_geografica, numero_impianti, rs_non_pericolosi_t, rs_pericolosi_t, totale_t, n_italia_tipo, totale_italia_tipo, pct_italia_tipo]
         primary_key: [anno, tipo_impianto, area_geografica]
+        not_null:
+          - anno
+          - tipo_impianto
+          - area_geografica
         min_rows: 60
 
 validation:

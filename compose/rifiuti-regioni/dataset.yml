@@ -48,12 +48,57 @@ support:
 clean:
   sql: "sql/clean.sql"
   required_columns:
-    - "anno"
-    - "regione"
-    - "popolazione"
-    - "totale_ru_tonnellate"
-    - "percentuale_rd"
-    - "ctot_euro_ab"
+    - anno
+    - regione
+    - n_comuni
+    - popolazione
+    - totale_ru_tonnellate
+    - totale_rd_tonnellate
+    - percentuale_rd
+    - kg_ru_per_abitante
+    - kg_rd_per_abitante
+    - ctot_euro_ab
+    - costo_totale_mln
+    - pop_costi
+    - crt_euro_ab
+    - cts_euro_ab
+    - crd_euro_ab
+    - ctr_euro_ab
+    - csl_euro_ab
+    - cc_euro_ab
+    - ck_euro_ab
+    - quota_cts_pct
+    - quota_ctr_pct
+    - quota_costo_fisso_pct
+    - rapporto_recupero_smaltimento
+    - costo_per_punto_rd_euro
+    - costo_per_tonnellata_euro
+    - n_impianti
+    - discarica_t
+    - incenerimento_t
+    - coincenerimento_t
+    - tmb_t
+    - compostaggio_t
+    - trattamento_integrato_t
+    - digestione_t
+    - trattamenti_finali_t
+    - pct_discarica_su_trattamenti_finali
+    - pct_riciclo_organico_su_trattamenti_finali
+    - import_estero_t
+    - export_estero_t
+    - saldo_estero_t
+    - export_estero_su_prodotto_pct
+    - flussi_organico_t
+    - flussi_incenerimento_t
+    - flussi_discarica_t
+    - somma_flussi_fuori_regione_su_prodotto_pct
+    - rs_np_t
+    - rs_p_t
+    - rs_totale_t
+    - rs_recupero_t
+    - rs_smaltimento_t
+    - rs_giacenza_t
+    - rs_recupero_su_gestito_pct
   validate:
     primary_key: [anno, regione]
     not_null:
@@ -70,7 +115,11 @@ mart:
   validate:
     table_rules:
       mart_regioni:
+        required_columns: [anno, regione, n_comuni, popolazione, totale_ru_tonnellate, totale_rd_tonnellate, percentuale_rd, kg_ru_per_abitante, kg_rd_per_abitante, ctot_euro_ab, costo_totale_mln, pop_costi, crt_euro_ab, cts_euro_ab, crd_euro_ab, ctr_euro_ab, csl_euro_ab, cc_euro_ab, ck_euro_ab, quota_cts_pct, quota_ctr_pct, quota_costo_fisso_pct, rapporto_recupero_smaltimento, costo_per_punto_rd_euro, costo_per_tonnellata_euro, n_impianti, discarica_t, incenerimento_t, coincenerimento_t, tmb_t, compostaggio_t, trattamento_integrato_t, digestione_t, trattamenti_finali_t, pct_discarica_su_trattamenti_finali, pct_riciclo_organico_su_trattamenti_finali, import_estero_t, export_estero_t, saldo_estero_t, export_estero_su_prodotto_pct, flussi_organico_t, flussi_incenerimento_t, flussi_discarica_t, somma_flussi_fuori_regione_su_prodotto_pct, rs_np_t, rs_p_t, rs_totale_t, rs_recupero_t, rs_smaltimento_t, rs_giacenza_t, rs_recupero_su_gestito_pct, ru_nazionale_t, media_nazionale_rd, media_nazionale_ctot, media_nazionale_pct_discarica, pct_ru_nazionale, distanza_media_rd_pp, distanza_media_costo_euro, rank_rd]
         primary_key: [anno, regione]
+        not_null:
+          - anno
+          - regione
         min_rows: 15
 
 validation:
