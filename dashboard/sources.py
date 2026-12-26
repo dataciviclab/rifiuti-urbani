@@ -15,9 +15,6 @@ from lab_connectors.duckdb.queries import (
 from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
 )
-from lab_connectors.duckdb.queries import (
-    query_clean as _query_clean,
-)
 from lab_connectors.formatters import fmt_eur, fmt_num, fmt_pct
 from lab_connectors.registry import load_registry
 
@@ -38,7 +35,6 @@ __all__ = [
     "fmt_pct",
     "load_mart",
     "load_mart_all",
-    "query",
     "query_mart",
     "safe_int",
 ]
@@ -117,12 +113,6 @@ def load_mart(slug: str, table: str, year: int = 2024):
 def load_mart_all(slug: str, table: str, years: tuple[int, ...] = tuple(YEARS)):
     """Carica mart per tutti gli anni con UNION (cached 1h)."""
     return _load_mart_all_years(_resolve_slug(slug), table, list(years), prefix=PREFIX)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query(slug: str, sql: str, years: tuple[int, ...] = tuple(YEARS)):
-    """Esegue SQL sul clean layer (cached 1h)."""
-    return _query_clean(_resolve_slug(slug), sql, list(years), prefix=PREFIX)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
